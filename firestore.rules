@@ -78,7 +78,7 @@ service cloud.firestore {
     function isValidProduct(data) {
       return data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
              data.sku is string && data.sku.size() >= 1 && data.sku.size() <= 40 &&
-             data.category in ['Outerwear', 'Knitwear', 'Tailoring', 'Essentials'] &&
+             data.category in ['Hoodies', 'Trousers', 'Sets', 'Tees', 'Outerwear', 'Knitwear', 'Tailoring', 'Essentials'] &&
              data.price is number && data.price > 0 && data.price <= 100000 &&
              (!('salePrice' in data) || (data.salePrice is number && data.salePrice > 0 && data.salePrice < data.price)) &&
              data.description is string && data.description.size() <= 1200 &&

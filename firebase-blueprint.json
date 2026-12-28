@@ -7,7 +7,7 @@
       "properties": {
         "name": { "type": "string", "description": "Product display title" },
         "sku": { "type": "string", "description": "Unique product SKU code" },
-        "category": { "type": "string", "enum": ["Outerwear", "Knitwear", "Tailoring", "Essentials"] },
+        "category": { "type": "string", "enum": ["Hoodies", "Trousers", "Sets", "Tees", "Outerwear", "Knitwear", "Tailoring", "Essentials"] },
         "price": { "type": "number", "description": "Regular price in USD" },
         "salePrice": { "type": "number", "description": "Optional discounted price in USD" },
         "description": { "type": "string", "description": "Editorial description" },

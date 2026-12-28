@@ -37,10 +37,10 @@ private val LightColorScheme = lightColorScheme(
     error = OxbloodError,
     onError = Color.White,
     surfaceContainerLowest = TravertineSurface,
-    surfaceContainerLow = Color(0xFFF3F0E9),
-    surfaceContainer = Color(0xFFEDE8DF),
-    surfaceContainerHigh = Color(0xFFE7E1D6),
-    surfaceContainerHighest = Color(0xFFE0D9CC)
+    surfaceContainerLow = Color(0xFFECECE9),
+    surfaceContainer = Color(0xFFE5E5E1),
+    surfaceContainerHigh = Color(0xFFDDDDD8),
+    surfaceContainerHighest = Color(0xFFD5D5CF)
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -50,7 +50,7 @@ private val DarkColorScheme = darkColorScheme(
     onPrimaryContainer = ChampagneBone,
     secondary = MutedBrass,
     onSecondary = ObsidianBg,
-    secondaryContainer = Color(0xFF25211A),
+    secondaryContainer = Color(0xFF261C17),
     onSecondaryContainer = ChampagneBone,
     tertiary = SmokedTaupe,
     onTertiary = IvoryText,
@@ -65,18 +65,18 @@ private val DarkColorScheme = darkColorScheme(
     error = OxbloodErrorDark,
     onError = ObsidianBg,
     surfaceContainerLowest = ObsidianBg,
-    surfaceContainerLow = Color(0xFF111114),
+    surfaceContainerLow = Color(0xFF111316),
     surfaceContainer = CharcoalSurface,
-    surfaceContainerHigh = Color(0xFF1B1B20),
-    surfaceContainerHighest = Color(0xFF24242B)
+    surfaceContainerHigh = Color(0xFF1B1E23),
+    surfaceContainerHighest = Color(0xFF24282F)
 )
 
 val AurevoShapes = Shapes(
-    extraSmall = RoundedCornerShape(4.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(16.dp),
-    extraLarge = RoundedCornerShape(24.dp)
+    extraSmall = RoundedCornerShape(2.dp),
+    small = RoundedCornerShape(6.dp),
+    medium = RoundedCornerShape(10.dp),
+    large = RoundedCornerShape(14.dp),
+    extraLarge = RoundedCornerShape(20.dp)
 )
 
 @Composable

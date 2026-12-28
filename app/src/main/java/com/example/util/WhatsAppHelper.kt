@@ -52,11 +52,11 @@ object WhatsAppHelper {
         if (customerEmail.isNotBlank()) appendLine("Email: $customerEmail")
         appendLine("Address: $shippingAddress, $city")
         appendLine("")
-        append("Please confirm dispatch timeline. Thank you — Aurevo Atelier.")
+        append("Please confirm dispatch timeline. Thank you — Aurevo Studio.")
     }
 
     fun formatProductInquiry(product: ProductEntity, color: String, size: String): String =
-        "Hello Aurevo Atelier! I'd like to inquire about *${product.name}* (SKU: ${product.sku}), Color: $color, Size: $size — ${
+        "Hello Aurevo Studio! I'd like to inquire about *${product.name}* (SKU: ${product.sku}), Color: $color, Size: $size — ${
             Formatters.currency(product.effectivePrice)
         }."
 

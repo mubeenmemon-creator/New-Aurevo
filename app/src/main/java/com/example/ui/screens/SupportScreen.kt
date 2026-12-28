@@ -58,10 +58,10 @@ import com.example.util.WhatsAppHelper
 private val SupportCategories = listOf("Order Issue", "Sizing & Fit", "Returns", "Bespoke")
 
 private val AurevoFaqs = listOf(
-    "How does WhatsApp order confirmation work?" to "As soon as you place an order, a preformatted summary containing your items, sizes, colors, and delivery address is prepared for our owner's WhatsApp number so our atelier can confirm dispatch immediately.",
+    "How does WhatsApp order confirmation work?" to "As soon as you place an order, a preformatted summary containing your hoodies, trousers, sizes, colors, and delivery address is prepared for our owner's WhatsApp number so our studio can confirm dispatch immediately.",
     "How long does express shipping take?" to "Orders are packed within 24 hours and dispatched via DHL/FedEx Express. Delivery typically takes 2–4 business days. Shipping is complimentary on orders over $250.",
-    "What is Aurevo's return & exchange policy?" to "Unworn pieces with original atelier tags may be exchanged or returned within 30 days of delivery. Contact our concierge on WhatsApp or submit a request below.",
-    "How do the 3D Atelier templates help with fit?" to "Our interactive 3D Studio lets you tilt and rotate each silhouette, explore macro weave detail, and compare colorway tones under directional studio light before purchasing."
+    "What is Aurevo's return & exchange policy?" to "Unworn pieces with original studio tags may be exchanged or returned within 30 days of delivery. Message our team on WhatsApp or submit a request below.",
+    "How do the 3D Fit templates help with sizing?" to "Our interactive 3D Studio lets you orbit each boxy hoodie and wide-leg trouser silhouette, inspect heavyweight fleece detail, and compare colorway tones before buying."
 )
 
 @Composable
@@ -128,7 +128,7 @@ fun SupportScreen(
                         color = WhatsAppEmerald
                     )
                     Text(
-                        text = "Speak directly with the Aurevo Atelier Owner",
+                        text = "Speak directly with the Aurevo Studio Owner",
                         fontFamily = EditorialSerifFamily,
                         fontSize = 23.sp,
                         fontWeight = FontWeight.SemiBold
@@ -171,7 +171,7 @@ fun SupportScreen(
                                 val opened = WhatsAppHelper.openEmail(
                                     context,
                                     settings.supportEmail,
-                                    "Aurevo Atelier Support Request"
+                                    "Aurevo Studio Support Request"
                                 )
                                 if (!opened) onToast("Email copied: ${settings.supportEmail}")
                             },

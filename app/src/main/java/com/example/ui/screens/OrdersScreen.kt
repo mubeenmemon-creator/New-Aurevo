@@ -92,7 +92,7 @@ fun OrdersScreen(
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
-                    text = "Real-time status updates from the Aurevo Atelier to your door.",
+                    text = "Real-time status updates from Aurevo Studio to your door.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

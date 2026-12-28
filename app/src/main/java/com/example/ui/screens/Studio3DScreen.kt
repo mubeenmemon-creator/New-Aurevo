@@ -102,14 +102,14 @@ fun Studio3DScreen(
                     color = MaterialTheme.colorScheme.secondary
                 )
                 Text(
-                    text = "Atelier 3D Templates",
+                    text = "3D Streetwear Stage",
                     fontFamily = EditorialSerifFamily,
                     fontSize = 30.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
-                    text = "Drag the canvas to orbit in 3D perspective, swap templates, and preview color tones.",
+                    text = "Drag the canvas to orbit hoodies and trousers in 3D perspective, swap templates, and preview colorways.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

@@ -95,8 +95,8 @@ enum class AuthPortalMode(val label: String) {
     OWNER("Owner / Admin")
 }
 
-private val ChampagneGold = Color(0xFFE5D3B3)
-private val NoirInk = Color(0xFF111113)
+private val ChampagneGold = Color(0xFFD98C64)
+private val NoirInk = Color(0xFF0C0D0F)
 
 private tailrec fun Context?.findActivity(): Activity? = when (this) {
     is Activity -> this
@@ -365,10 +365,10 @@ fun AurevoAuthScreen(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "ARCHITECTURAL QUIET LUXURY",
+                    text = "HEAVYWEIGHT STREETWEAR",
                     style = MaterialTheme.typography.labelSmall,
                     letterSpacing = 3.sp,
-                    color = Color.White.copy(alpha = 0.78f)
+                    color = Color.White.copy(alpha = 0.82f)
                 )
             }
 
@@ -446,7 +446,7 @@ fun AurevoAuthScreen(
                             )
                         } else {
                             Text(
-                                text = "Private Atelier Access",
+                                text = "Enter the Drop",
                                 fontFamily = EditorialSerifFamily,
                                 fontSize = 32.sp,
                                 fontWeight = FontWeight.Medium,
@@ -454,9 +454,9 @@ fun AurevoAuthScreen(
                                 textAlign = TextAlign.Center
                             )
                             Text(
-                                text = "Sign in with Google to sync your bag, orders, 3D saved edits, and real-time shipping updates securely in the cloud.",
+                                text = "Sign in with Google to shop heavyweight hoodies & trousers, sync your bag, and track orders in real time.",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = Color.White.copy(alpha = 0.8f),
+                                color = Color.White.copy(alpha = 0.82f),
                                 textAlign = TextAlign.Center
                             )
                         }

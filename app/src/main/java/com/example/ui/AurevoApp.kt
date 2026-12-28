@@ -472,8 +472,8 @@ private fun MainTabContent(
                 },
                 onEnableSaleAlert = {
                     vm.broadcastSaleNotification(
-                        "AW26 Private Sale Active",
-                        "15% off Outerwear & Tailoring — use code AUREVO15 at checkout."
+                        "Drop 04 Streetwear Live",
+                        "15% off Hoodies & Trousers — use code AUREVO15 at checkout."
                     )
                 }
             )
@@ -515,6 +515,7 @@ private fun MainTabContent(
                 onSelectPeriod = vm::selectAnalyticsPeriod,
                 onSaveProduct = vm::saveProduct,
                 onDeleteProduct = vm::deleteProduct,
+                onReplaceCatalogWithStreetwear = vm::replaceCatalogWithStreetwearDefaults,
                 onAdvanceOrderStatus = vm::advanceOrderStatus,
                 onResolveTicket = vm::resolveTicket,
                 onUpdateContacts = vm::updateStoreContacts,

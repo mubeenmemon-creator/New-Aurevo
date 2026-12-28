@@ -422,7 +422,7 @@ class AurevoViewModel(
             paymentMethod = paymentMethod,
             itemsSummary = summary,
             primaryImageKey = items.first().imageKey,
-            primaryCategory = primaryProduct?.category ?: "Essentials",
+            primaryCategory = primaryProduct?.category ?: "Hoodies",
             itemCount = items.sumOf { it.quantity },
             subtotal = subtotal,
             discountAmount = discount,
@@ -438,7 +438,7 @@ class AurevoViewModel(
                 .onSuccess { persisted ->
                     _lastPlacedOrder.value = persisted
                     val notifTitle = "Order #$orderNum Confirmed"
-                    val notifBody = "Thank you, ${customerName.trim()}! Total ${Formatters.currency(total)}. Preparing in the Aurevo Atelier."
+                    val notifBody = "Thank you, ${customerName.trim()}! Total ${Formatters.currency(total)}. Preparing your drop at Aurevo Studio."
                     repository.logUserNotification(currentUserId, notifTitle, notifBody, "ORDER")
                     if (settings.value.shippingAlertsEnabled) {
                         NotificationHelper.sendNotification(
@@ -504,6 +504,18 @@ class AurevoViewModel(
             repository.deleteProduct(product.id)
                 .onSuccess { _snackMessages.emit("Removed \"${product.name}\"") }
                 .onFailure { _snackMessages.emit("Couldn't delete product.") }
+        }
+    }
+
+    fun replaceCatalogWithStreetwearDefaults() {
+        if (!isStaff) {
+            _snackMessages.tryEmit("Owner or Manager access required.")
+            return
+        }
+        viewModelScope.launch {
+            repository.replaceCatalogWithStreetwearDefaults()
+                .onSuccess { _snackMessages.emit("Loaded Drop 04 Hoodies & Trousers catalog") }
+                .onFailure { _snackMessages.emit("Couldn't refresh catalog. Check connection and try again.") }
         }
     }
 

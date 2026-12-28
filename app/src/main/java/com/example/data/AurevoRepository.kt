@@ -259,6 +259,102 @@ class AurevoRepository(
         }
     }
 
+    private fun streetwearStarterProducts(): List<Map<String, Any>> = listOf(
+        mapOf(
+            "name" to "Heavyweight Boxy Hoodie 520GSM",
+            "sku" to "AUR-HDY-01",
+            "category" to "Hoodies",
+            "price" to 148.0,
+            "salePrice" to 124.0,
+            "description" to "Drop-shoulder boxy hoodie cut from garment-dyed 520gsm French terry with double-layered hood and hidden kangaroo seam.",
+            "fabricNotes" to "100% Organic Cotton Fleece • 520GSM • Cold wash inside out",
+            "imageKey" to ProductImageCatalog.KEY_ATELIER,
+            "colorsCsv" to "Obsidian,Charcoal,Slate",
+            "sizesCsv" to "XS,S,M,L,XL",
+            "stock" to 18,
+            "featured" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        mapOf(
+            "name" to "Bone Fleece Pullover Hoodie",
+            "sku" to "AUR-HDY-02",
+            "category" to "Hoodies",
+            "price" to 158.0,
+            "salePrice" to 132.0,
+            "description" to "Structured off-white pullover hoodie finished with thick rib cuffs, zero drawcords, and brushed interior loft.",
+            "fabricNotes" to "100% Heavyweight French Terry • Pre-shrunk • Relaxed boxy fit",
+            "imageKey" to ProductImageCatalog.KEY_KNIT,
+            "colorsCsv" to "Bone,Stone,Charcoal",
+            "sizesCsv" to "XS,S,M,L,XL",
+            "stock" to 16,
+            "featured" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        mapOf(
+            "name" to "Relaxed Wide-Leg Cargo Trouser",
+            "sku" to "AUR-TRS-03",
+            "category" to "Trousers",
+            "price" to 165.0,
+            "description" to "Architectural wide-leg cargo trouser in washed cotton ripstop with pleated knee darts, gusset pockets, and hem toggles.",
+            "fabricNotes" to "100% Cotton Ripstop • Adjustable bungee hems • Machine wash cold",
+            "imageKey" to ProductImageCatalog.KEY_TAILORED,
+            "colorsCsv" to "Charcoal,Obsidian,Stone",
+            "sizesCsv" to "XS,S,M,L,XL",
+            "stock" to 14,
+            "featured" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        mapOf(
+            "name" to "Pleated Parachute Track Pant",
+            "sku" to "AUR-TRS-04",
+            "category" to "Trousers",
+            "price" to 140.0,
+            "description" to "Fluid nylon-cotton parachute trouser with deep front pleats, elasticated drawstring waist, and tapered ankle cinch.",
+            "fabricNotes" to "65% Cotton, 35% Matte Nylon • Water-repellent finish • Loose fit",
+            "imageKey" to ProductImageCatalog.KEY_TAILORED,
+            "colorsCsv" to "Obsidian,Slate,Stone",
+            "sizesCsv" to "XS,S,M,L,XL",
+            "stock" to 5,
+            "featured" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        mapOf(
+            "name" to "Washed Concrete Hoodie Set",
+            "sku" to "AUR-SET-05",
+            "category" to "Sets",
+            "price" to 265.0,
+            "salePrice" to 219.0,
+            "description" to "Matched two-piece studio uniform pairing our boxy drop-shoulder hoodie with wide-leg straight-hem fleece trousers.",
+            "fabricNotes" to "520GSM Garment-Dyed Cotton Fleece • Matching tonal rib trim",
+            "imageKey" to ProductImageCatalog.KEY_HERO,
+            "colorsCsv" to "Charcoal,Bone,Obsidian",
+            "sizesCsv" to "XS,S,M,L,XL",
+            "stock" to 10,
+            "featured" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        mapOf(
+            "name" to "Drop-Shoulder Heavy Tee 300GSM",
+            "sku" to "AUR-TEE-06",
+            "category" to "Tees",
+            "price" to 68.0,
+            "description" to "Boxy cropped streetwear tee knitted in dry-hand 300gsm jersey with a thick 28mm collar rib designed for layering under hoodies.",
+            "fabricNotes" to "100% Combed Ring-Spun Cotton • 300GSM • Vintage enzyme wash",
+            "imageKey" to ProductImageCatalog.KEY_KNIT,
+            "colorsCsv" to "Bone,Obsidian,Charcoal",
+            "sizesCsv" to "XS,S,M,L,XL",
+            "stock" to 28,
+            "featured" to false,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        )
+    )
+
     /**
      * Seeds initial catalog & config ONLY when the signed-in user is the verified store admin
      * and the catalog collection is empty.
@@ -270,104 +366,8 @@ class AurevoRepository(
             val existing = db.collection("products").limit(1).get().await()
             if (!existing.isEmpty) return Result.success(Unit)
 
-            val starter = listOf(
-                mapOf(
-                    "name" to "Atelier Double-Breasted Overcoat",
-                    "sku" to "AUR-OTW-01",
-                    "category" to "Outerwear",
-                    "price" to 680.0,
-                    "salePrice" to 578.0,
-                    "description" to "Sculpted full-length overcoat tailored in brushed Italian virgin wool with hand-finished peak lapels and horn buttons.",
-                    "fabricNotes" to "90% Virgin Wool, 10% Cashmere • Unlined Atelier Finish • Dry clean only",
-                    "imageKey" to ProductImageCatalog.KEY_ATELIER,
-                    "colorsCsv" to "Charcoal,Obsidian,Sand",
-                    "sizesCsv" to "XS,S,M,L,XL",
-                    "stock" to 14,
-                    "featured" to true,
-                    "createdAt" to FieldValue.serverTimestamp(),
-                    "updatedAt" to FieldValue.serverTimestamp()
-                ),
-                mapOf(
-                    "name" to "Nordic Ribbed Cashmere Turtleneck",
-                    "sku" to "AUR-KNT-02",
-                    "category" to "Knitwear",
-                    "price" to 340.0,
-                    "description" to "Heavyweight fisherman-rib knit spun from two-ply Grade-A Mongolian cashmere with a relaxed architectural shoulder drop.",
-                    "fabricNotes" to "100% Mongolian Cashmere • 7-Gauge Knit • Hand wash cold",
-                    "imageKey" to ProductImageCatalog.KEY_KNIT,
-                    "colorsCsv" to "Bone,Stone,Charcoal",
-                    "sizesCsv" to "XS,S,M,L,XL",
-                    "stock" to 19,
-                    "featured" to true,
-                    "createdAt" to FieldValue.serverTimestamp(),
-                    "updatedAt" to FieldValue.serverTimestamp()
-                ),
-                mapOf(
-                    "name" to "Pleated Obsidian Wide-Leg Trouser",
-                    "sku" to "AUR-TLR-03",
-                    "category" to "Tailoring",
-                    "price" to 295.0,
-                    "salePrice" to 249.0,
-                    "description" to "High-waisted fluid wool gabardine trouser pressed with crisp front creases and concealed hook-and-bar closure.",
-                    "fabricNotes" to "100% Super 120s Wool • Relaxed straight drape • Made in Milan",
-                    "imageKey" to ProductImageCatalog.KEY_TAILORED,
-                    "colorsCsv" to "Obsidian,Espresso,Slate",
-                    "sizesCsv" to "XS,S,M,L,XL",
-                    "stock" to 11,
-                    "featured" to true,
-                    "createdAt" to FieldValue.serverTimestamp(),
-                    "updatedAt" to FieldValue.serverTimestamp()
-                ),
-                mapOf(
-                    "name" to "Travertine Draped Wrap Coat",
-                    "sku" to "AUR-OTW-04",
-                    "category" to "Outerwear",
-                    "price" to 720.0,
-                    "description" to "Unstructured double-faced cashmere wrap coat inspired by quiet travertine arches, finished with concealed French seams.",
-                    "fabricNotes" to "100% Double-Faced Cashmere • Reversible belt tie • Breathable warmth",
-                    "imageKey" to ProductImageCatalog.KEY_HERO,
-                    "colorsCsv" to "Bone,Camel,Obsidian",
-                    "sizesCsv" to "XS,S,M,L",
-                    "stock" to 4,
-                    "featured" to true,
-                    "createdAt" to FieldValue.serverTimestamp(),
-                    "updatedAt" to FieldValue.serverTimestamp()
-                ),
-                mapOf(
-                    "name" to "Sculpted Espresso Leather Belt",
-                    "sku" to "AUR-ESS-05",
-                    "category" to "Essentials",
-                    "price" to 145.0,
-                    "description" to "Full-grain vegetable-tanned saddle leather belt paired with a solid brushed champagne-brass buckle.",
-                    "fabricNotes" to "100% Italian Calfskin • Brushed Brass Hardware • 32mm Width",
-                    "imageKey" to ProductImageCatalog.KEY_TAILORED,
-                    "colorsCsv" to "Espresso,Obsidian,Sand",
-                    "sizesCsv" to "S,M,L,XL",
-                    "stock" to 26,
-                    "featured" to false,
-                    "createdAt" to FieldValue.serverTimestamp(),
-                    "updatedAt" to FieldValue.serverTimestamp()
-                ),
-                mapOf(
-                    "name" to "Silk Fluid Atelier Shirt",
-                    "sku" to "AUR-ESS-06",
-                    "category" to "Essentials",
-                    "price" to 265.0,
-                    "salePrice" to 225.0,
-                    "description" to "Washed mulberry silk button-down with matte mother-of-pearl buttons, covered placket, and soft luminous drape.",
-                    "fabricNotes" to "100% 22-Momme Mulberry Silk • Sand-washed matte finish",
-                    "imageKey" to ProductImageCatalog.KEY_HERO,
-                    "colorsCsv" to "Charcoal,Bone,Espresso",
-                    "sizesCsv" to "XS,S,M,L",
-                    "stock" to 16,
-                    "featured" to false,
-                    "createdAt" to FieldValue.serverTimestamp(),
-                    "updatedAt" to FieldValue.serverTimestamp()
-                )
-            )
-
             val batch = db.batch()
-            starter.forEach { payload ->
+            streetwearStarterProducts().forEach { payload ->
                 val docRef = db.collection("products").document()
                 batch.set(docRef, payload)
             }
@@ -385,19 +385,18 @@ class AurevoRepository(
             batch.set(
                 welcomeAnnRef,
                 mapOf(
-                    "title" to "AW26 Private Sale Live",
-                    "body" to "Enjoy 15% off Outerwear & Tailoring with code AUREVO15 at checkout.",
-                    "type" to "SALE",
+                    "title" to "Drop 04 Streetwear Live",
+                    "body" to "15% off Hoodies & Trousers with code AUREVO15 at checkout.",
+                    "type" to "DROP",
                     "createdAt" to FieldValue.serverTimestamp()
                 )
             )
             batch.commit().await()
 
-            // Log welcome notification for admin
             logUserNotification(
                 userId = uid,
-                title = "Cloud Catalog Initialized",
-                body = "Your Aurevo storefront is now live on Firestore.",
+                title = "Drop 04 Catalog Initialized",
+                body = "Your Aurevo streetwear storefront is now live on Firestore.",
                 type = "SALE"
             )
             Result.success(Unit)
@@ -408,6 +407,23 @@ class AurevoRepository(
             Result.failure(e)
         }
     }
+
+    /**
+     * Staff-only one-tap helper to replace legacy catalog items with the Drop 04 streetwear catalog.
+     */
+    suspend fun replaceCatalogWithStreetwearDefaults(): Result<Unit> =
+        runMutation(OperationType.WRITE, "products") {
+            requireUserId()
+            val existing = db.collection("products").get().await()
+            val batch = db.batch()
+            existing.documents.forEach { doc ->
+                batch.delete(doc.reference)
+            }
+            streetwearStarterProducts().forEach { payload ->
+                batch.set(db.collection("products").document(), payload)
+            }
+            batch.commit().await()
+        }
 
     suspend fun toggleWishlist(productId: String, currentlyWishlisted: Boolean): Result<Unit> =
         runMutation(OperationType.WRITE, "users/${auth.currentUser?.uid}/wishlist/$productId") {

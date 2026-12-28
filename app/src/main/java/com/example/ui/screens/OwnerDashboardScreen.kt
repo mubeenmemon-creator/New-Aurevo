@@ -91,7 +91,7 @@ import com.example.util.Formatters
 import com.example.util.NotificationHelper
 import com.example.util.WhatsAppHelper
 
-private val EditableCategories = listOf("Outerwear", "Knitwear", "Tailoring", "Essentials")
+private val EditableCategories = listOf("Hoodies", "Trousers", "Sets", "Tees")
 
 @Composable
 fun OwnerDashboardScreen(
@@ -107,6 +107,7 @@ fun OwnerDashboardScreen(
     onSelectPeriod: (AnalyticsPeriod) -> Unit,
     onSaveProduct: (ProductEntity) -> Unit,
     onDeleteProduct: (ProductEntity) -> Unit,
+    onReplaceCatalogWithStreetwear: () -> Unit,
     onAdvanceOrderStatus: (OrderEntity) -> Unit,
     onResolveTicket: (SupportTicketEntity) -> Unit,
     onUpdateContacts: (whatsApp: String, email: String, phone: String) -> Unit,
@@ -130,7 +131,7 @@ fun OwnerDashboardScreen(
         ) {
             item {
                 Text(
-                    text = "ATELIER MANAGEMENT",
+                    text = "DROP MANAGEMENT",
                     style = MaterialTheme.typography.labelMedium,
                     letterSpacing = 1.8.sp,
                     color = MaterialTheme.colorScheme.secondary
@@ -252,13 +253,14 @@ fun OwnerDashboardScreen(
     var productSearch by remember { mutableStateOf("") }
     var isAddStaffOpen by remember { mutableStateOf(false) }
     var staffToRemove by remember { mutableStateOf<StaffMemberEntity?>(null) }
+    var confirmLoadStreetwear by remember { mutableStateOf(false) }
 
     // Settings state
     var waInput by remember(settings.ownerWhatsApp) { mutableStateOf(settings.ownerWhatsApp) }
     var emailInput by remember(settings.supportEmail) { mutableStateOf(settings.supportEmail) }
     var phoneInput by remember(settings.supportPhone) { mutableStateOf(settings.supportPhone) }
-    var promoTitle by remember { mutableStateOf("Private Flash Sale — 15% Off") }
-    var promoBody by remember { mutableStateOf("Enjoy 15% off AW26 Tailoring & Outerwear with code AUREVO15.") }
+    var promoTitle by remember { mutableStateOf("Drop 04 Flash Sale — 15% Off") }
+    var promoBody by remember { mutableStateOf("Enjoy 15% off Drop 04 Hoodies & Trousers with code AUREVO15.") }
 
     val notifPermLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
@@ -277,7 +279,7 @@ fun OwnerDashboardScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "ATELIER MANAGEMENT",
+                    text = "DROP MANAGEMENT",
                     style = MaterialTheme.typography.labelMedium,
                     letterSpacing = 1.8.sp,
                     color = MaterialTheme.colorScheme.secondary
@@ -528,6 +530,47 @@ fun OwnerDashboardScreen(
                                 Icon(Icons.Outlined.Add, contentDescription = "Add product", modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text("NEW")
+                            }
+                        }
+                    }
+
+                    item {
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
+                            border = BorderStroke(0.75.dp, MaterialTheme.colorScheme.outlineVariant),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "DROP 04 STREETWEAR PRESET",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        letterSpacing = 1.2.sp,
+                                        color = MaterialTheme.colorScheme.secondary
+                                    )
+                                    Text(
+                                        text = "Replace catalog with 6 hoodies, trousers, sets & tees",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(8.dp))
+                                OutlinedButton(
+                                    onClick = { confirmLoadStreetwear = true },
+                                    shape = RoundedCornerShape(8.dp),
+                                    modifier = Modifier
+                                        .height(48.dp)
+                                        .testTag("owner_load_streetwear_button")
+                                ) {
+                                    Text("LOAD DROP", style = MaterialTheme.typography.labelSmall)
+                                }
                             }
                         }
                     }
@@ -1002,6 +1045,27 @@ fun OwnerDashboardScreen(
         )
     }
 
+    if (confirmLoadStreetwear) {
+        AlertDialog(
+            onDismissRequest = { confirmLoadStreetwear = false },
+            title = { Text("Load Drop 04 Streetwear?") },
+            text = { Text("This replaces all current catalog items with the 6 Drop 04 hoodies, cargo trousers, hoodie set, and heavy tee.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onReplaceCatalogWithStreetwear()
+                        confirmLoadStreetwear = false
+                    }
+                ) {
+                    Text("LOAD DROP")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmLoadStreetwear = false }) { Text("CANCEL") }
+            }
+        )
+    }
+
     if (isAddStaffOpen) {
         AddStaffMemberSheet(
             onDismiss = { isAddStaffOpen = false },
@@ -1068,12 +1132,12 @@ private fun ProductEditorSheet(
 ) {
     var name by remember { mutableStateOf(initial?.name ?: "") }
     var sku by remember { mutableStateOf(initial?.sku ?: "AUR-NEW-${(10..99).random()}") }
-    var category by remember { mutableStateOf(initial?.category ?: "Outerwear") }
+    var category by remember { mutableStateOf(initial?.category?.takeIf { it in EditableCategories } ?: "Hoodies") }
     var priceText by remember { mutableStateOf(initial?.price?.toString() ?: "") }
     var salePriceText by remember { mutableStateOf(initial?.salePrice?.toString() ?: "") }
     var stockText by remember { mutableStateOf(initial?.stock?.toString() ?: "10") }
     var description by remember { mutableStateOf(initial?.description ?: "") }
-    var fabricNotes by remember { mutableStateOf(initial?.fabricNotes ?: "100% Virgin Wool • Dry clean only") }
+    var fabricNotes by remember { mutableStateOf(initial?.fabricNotes ?: "520GSM 100% Cotton Fleece • Cold wash inside out") }
     var imageKey by remember { mutableStateOf(initial?.imageKey ?: ProductImageCatalog.KEY_ATELIER) }
     var featured by remember { mutableStateOf(initial?.featured ?: false) }
 

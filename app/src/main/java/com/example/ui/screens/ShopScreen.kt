@@ -140,7 +140,7 @@ fun ShopScreen(
             }
         }
 
-        // 3D Atelier Template Strip
+        // 3D Fit Template Strip
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(
@@ -150,13 +150,13 @@ fun ShopScreen(
                 ) {
                     Column {
                         Text(
-                            text = "3D ATELIER TEMPLATES",
+                            text = "3D FIT TEMPLATES",
                             style = MaterialTheme.typography.labelMedium,
                             letterSpacing = 1.8.sp,
                             color = MaterialTheme.colorScheme.secondary
                         )
                         Text(
-                            text = "Inspect Silhouettes in 360°",
+                            text = "Inspect Hoodies & Trousers in 360°",
                             fontFamily = EditorialSerifFamily,
                             fontSize = 24.sp,
                             fontWeight = FontWeight.Medium,
@@ -251,13 +251,13 @@ fun ShopScreen(
             ) {
                 Column {
                     Text(
-                        text = "CURATED COLLECTION",
+                        text = "DROP 04 ARCHIVE",
                         style = MaterialTheme.typography.labelMedium,
                         letterSpacing = 1.8.sp,
                         color = MaterialTheme.colorScheme.secondary
                     )
                     Text(
-                        text = if (selectedCategory == "All") "Latest Arrivals" else selectedCategory,
+                        text = if (selectedCategory == "All") "Latest Streetwear" else selectedCategory,
                         fontFamily = EditorialSerifFamily,
                         fontSize = 26.sp,
                         fontWeight = FontWeight.Medium,
@@ -286,14 +286,14 @@ fun ShopScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "No pieces in this edit yet",
+                            text = "No pieces in this drop yet",
                             fontFamily = EditorialSerifFamily,
                             fontSize = 22.sp,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Add garments via the Owner Studio or browse another category.",
+                            text = "Load the streetwear drop in Owner Studio or browse another category.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

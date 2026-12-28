@@ -148,7 +148,7 @@ fun AurevoTopBar(
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Text(
-                        text = "ATELIER • AW26",
+                        text = "STREETWEAR • DROP 04",
                         style = MaterialTheme.typography.labelSmall,
                         letterSpacing = 2.4.sp,
                         color = MaterialTheme.colorScheme.secondary
@@ -243,25 +243,25 @@ private data class CampaignChapter(
 
 private val CampaignChapters = listOf(
     CampaignChapter(
-        title = "Silence in Motion",
-        subtitle = "Draped cashmere & architectural wool tailored for quiet permanence.",
-        eyebrow = "AW26 CAMPAIGN FILM • 01",
+        title = "Concrete Motion",
+        subtitle = "520gsm boxy hoodies & wide-leg trousers built for everyday streetwear.",
+        eyebrow = "DROP 04 FILM • 01",
         imageKey = ProductImageCatalog.KEY_HERO,
-        targetCategory = "Outerwear"
+        targetCategory = "Hoodies"
     ),
     CampaignChapter(
-        title = "Monolith Overcoats",
-        subtitle = "Brushed Italian virgin wool sculpted with clean peak lapels.",
-        eyebrow = "ATELIER REEL • 02",
+        title = "Heavyweight Hoodies",
+        subtitle = "Double-lined hoods, dropped shoulders & garment-dyed cotton fleece.",
+        eyebrow = "LOOKBOOK REEL • 02",
         imageKey = ProductImageCatalog.KEY_ATELIER,
-        targetCategory = "Outerwear"
+        targetCategory = "Hoodies"
     ),
     CampaignChapter(
-        title = "Noir Tailoring",
-        subtitle = "Super 120s gabardine trousers paired with espresso calfskin.",
-        eyebrow = "LOOKBOOK STUDY • 03",
+        title = "Cargo & Trousers",
+        subtitle = "Wide parachute cargos & relaxed pleated fleece pants.",
+        eyebrow = "STUDIO REEL • 03",
         imageKey = ProductImageCatalog.KEY_TAILORED,
-        targetCategory = "Tailoring"
+        targetCategory = "Trousers"
     )
 )
 
@@ -387,7 +387,7 @@ fun VideoCampaignBanner(
                             modifier = Modifier
                                 .fillMaxWidth(fill)
                                 .height(2.5.dp)
-                                .background(Color(0xFFE5D3B3))
+                                .background(Color(0xFFD98C64))
                         )
                     }
                 }
@@ -414,7 +414,7 @@ fun VideoCampaignBanner(
                             modifier = Modifier
                                 .size(6.dp)
                                 .clip(CircleShape)
-                                .background(if (isPlaying) Color(0xFFE5D3B3) else Color.White.copy(alpha = 0.5f))
+                                .background(if (isPlaying) Color(0xFFD98C64) else Color.White.copy(alpha = 0.5f))
                         )
                         Text(
                             text = if (isPlaying) "LOOKBOOK FILM" else "PAUSED",
@@ -457,7 +457,7 @@ fun VideoCampaignBanner(
         ) {
             Text(
                 text = chapter.eyebrow,
-                color = Color(0xFFE5D3B3),
+                color = Color(0xFFD98C64),
                 style = MaterialTheme.typography.labelSmall,
                 letterSpacing = 2.sp
             )
@@ -484,10 +484,10 @@ fun VideoCampaignBanner(
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Button(
                     onClick = { onExploreCategory(chapter.targetCategory) },
-                    shape = RoundedCornerShape(6.dp),
+                    shape = RoundedCornerShape(4.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFE5D3B3),
-                        contentColor = Color(0xFF111113)
+                        containerColor = Color(0xFFD98C64),
+                        contentColor = Color(0xFF0C0D0F)
                     ),
                     modifier = Modifier.testTag("banner_shop_cta")
                 ) {

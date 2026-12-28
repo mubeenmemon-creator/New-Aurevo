@@ -10,13 +10,13 @@ import com.google.firebase.firestore.ServerTimestamp
 
 enum class ThemeMode(val label: String) {
     SYSTEM("System"),
-    LIGHT("Alabaster"),
-    DARK("Noir")
+    LIGHT("Concrete"),
+    DARK("Carbon")
 }
 
 enum class OrderStatus(val label: String, val stepIndex: Int, val description: String) {
-    PLACED("Order Placed", 0, "Received by Aurevo Atelier"),
-    PACKED("Atelier Packed", 1, "Quality checked & tissue wrapped"),
+    PLACED("Order Placed", 0, "Received by Aurevo Studio"),
+    PACKED("Studio Packed", 1, "QC checked & dust-bag packed"),
     SHIPPED("In Transit", 2, "Dispatched via express courier"),
     DELIVERED("Delivered", 3, "Signed and delivered safely");
 
@@ -41,10 +41,10 @@ enum class StudioTemplate(
     val defaultZoom: Float,
     val showGrid: Boolean
 ) {
-    TURNTABLE("Turntable", "360° studio spin", 4f, -18f, 1.0f, true),
-    DRAPE("Atelier Drape", "Flowing silhouette tilt", 14f, 22f, 1.04f, false),
-    SCULPTED("Sculpted", "Architectural low angle", -14f, -14f, 1.08f, true),
-    MACRO("Fabric Macro", "Close weave inspection", 0f, 0f, 1.28f, false)
+    TURNTABLE("Turntable", "Boxy 360° spin", 4f, -18f, 1.0f, true),
+    DRAPE("Oversized Drape", "Hoodie drop fit", 14f, 22f, 1.04f, false),
+    SCULPTED("Low Angle", "Wide-leg trouser cut", -14f, -14f, 1.08f, true),
+    MACRO("Fleece Macro", "520gsm terry detail", 0f, 0f, 1.28f, false)
 }
 
 object ProductImageCatalog {
@@ -56,10 +56,10 @@ object ProductImageCatalog {
     data class PresetOption(val key: String, val label: String, val resId: Int)
 
     val presets: List<PresetOption> = listOf(
-        PresetOption(KEY_ATELIER, "Charcoal Coat", R.drawable.img_collection_atelier),
-        PresetOption(KEY_KNIT, "Ivory Knit", R.drawable.img_collection_knit),
-        PresetOption(KEY_TAILORED, "Noir Tailored", R.drawable.img_collection_tailored),
-        PresetOption(KEY_HERO, "Campaign Duo", R.drawable.img_hero_campaign)
+        PresetOption(KEY_ATELIER, "Onyx Hoodie", R.drawable.img_collection_atelier),
+        PresetOption(KEY_KNIT, "Bone Hoodie", R.drawable.img_collection_knit),
+        PresetOption(KEY_TAILORED, "Cargo Trouser", R.drawable.img_collection_tailored),
+        PresetOption(KEY_HERO, "Flagship Duo", R.drawable.img_hero_campaign)
     )
 
     fun resolveDrawable(keyOrUri: String): Int? = when (keyOrUri) {
@@ -77,7 +77,7 @@ data class ProductEntity(
     @DocumentId val id: String = "",
     val name: String = "",
     val sku: String = "",
-    val category: String = "Outerwear",
+    val category: String = "Hoodies",
     val price: Double = 0.0,
     val salePrice: Double? = null,
     val description: String = "",
@@ -140,7 +140,7 @@ data class OrderEntity(
     val paymentMethod: String = "",
     val itemsSummary: String = "",
     val primaryImageKey: String = ProductImageCatalog.KEY_ATELIER,
-    val primaryCategory: String = "Essentials",
+    val primaryCategory: String = "Hoodies",
     val itemCount: Int = 1,
     val subtotal: Double = 0.0,
     val discountAmount: Double = 0.0,
@@ -238,7 +238,7 @@ sealed interface UiState<out T> {
     data class Error(val message: String) : UiState<Nothing>
 }
 
-val StoreCategories = listOf("All", "Outerwear", "Knitwear", "Tailoring", "Essentials", "Sale")
+val StoreCategories = listOf("All", "Hoodies", "Trousers", "Sets", "Tees", "Sale")
 
 val ColorSwatchHexMap: Map<String, Long> = mapOf(
     "Obsidian" to 0xFF17171A,

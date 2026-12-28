@@ -487,7 +487,7 @@ fun ProductDetailScreen(
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = "Complimentary express shipping on orders over $250 • 30-day atelier exchange",
+                        text = "Complimentary express shipping on orders over $250 • 30-day easy exchange",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
