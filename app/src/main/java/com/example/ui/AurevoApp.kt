@@ -82,7 +82,14 @@ import com.example.ui.screens.ShopScreen
 import com.example.ui.screens.Studio3DScreen
 import com.example.ui.screens.SupportScreen
 import com.example.ui.theme.AurevoTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Surface
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
@@ -91,18 +98,78 @@ import com.google.firebase.firestore.FirebaseFirestore
 @Composable
 fun AurevoApp() {
     val context = LocalContext.current
-    val auth = remember { Firebase.auth }
+    val appCtx = context.applicationContext
+
+    val startup = remember(appCtx) {
+        try {
+            if (FirebaseApp.getApps(appCtx).isEmpty()) {
+                val initialized = FirebaseApp.initializeApp(appCtx)
+                if (initialized == null) {
+                    return@remember Result.failure<Pair<FirebaseAuth, AurevoRepository>>(
+                        IllegalStateException("Firebase configuration is missing from this APK (app/google-services.json was not bundled).")
+                    )
+                }
+            }
+            val databaseId = appCtx.getString(R.string.firestore_database_id)
+            if (databaseId.isBlank()) {
+                return@remember Result.failure<Pair<FirebaseAuth, AurevoRepository>>(
+                    IllegalStateException("Firestore database ID is missing from res/values/firebase_applet_config.xml.")
+                )
+            }
+            val auth = Firebase.auth
+            val db = FirebaseFirestore.getInstance(databaseId)
+            val repo = AurevoRepository(db, StorePreferences(appCtx))
+            Result.success(auth to repo)
+        } catch (e: Throwable) {
+            Result.failure(e)
+        }
+    }
+
+    val startupFailure = startup.exceptionOrNull()
+    if (startupFailure != null) {
+        val message = startupFailure.localizedMessage ?: startupFailure.javaClass.simpleName
+        AurevoTheme(themeMode = ThemeMode.DARK) {
+            Surface(
+                color = MaterialTheme.colorScheme.background,
+                modifier = Modifier.fillMaxSize()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "AUREVO",
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = MaterialTheme.colorScheme.secondary,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = "App Setup Required",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                    Text(
+                        text = message,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+        }
+        return
+    }
+
+    val (auth, authRepository) = startup.getOrThrow()
     var currentUser by remember { mutableStateOf<FirebaseUser?>(auth.currentUser) }
     var isHoldingForOwnerCheck by remember { mutableStateOf(false) }
     var initialAuthPortal by remember { mutableStateOf(AuthPortalMode.SHOPPER) }
     var startOnOwnerTab by remember { mutableStateOf(false) }
     var initialResolvedRole by remember { mutableStateOf(StaffRole.SHOPPER) }
-
-    val authRepository = remember(context) {
-        val databaseId = context.applicationContext.getString(R.string.firestore_database_id)
-        val db = FirebaseFirestore.getInstance(databaseId)
-        AurevoRepository(db, StorePreferences(context.applicationContext))
-    }
 
     DisposableEffect(auth) {
         val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
