@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Clothing catalog item managed by the Aurevo owner.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product display title" },
+        "sku": { "type": "string", "description": "Unique product SKU code" },
+        "category": { "type": "string", "enum": ["Outerwear", "Knitwear", "Tailoring", "Essentials"] },
+        "price": { "type": "number", "description": "Regular price in USD" },
+        "salePrice": { "type": "number", "description": "Optional discounted price in USD" },
+        "description": { "type": "string", "description": "Editorial description" },
+        "fabricNotes": { "type": "string", "description": "Material composition and care instructions" },
+        "imageKey": { "type": "string", "description": "Bundled drawable key or photo URI" },
+        "colorsCsv": { "type": "string", "description": "Comma-separated colorway names" },
+        "sizesCsv": { "type": "string", "description": "Comma-separated sizes" },
+        "stock": { "type": "integer", "description": "Units available" },
+        "featured": { "type": "boolean", "description": "Whether highlighted on storefront" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["name", "sku", "category", "price", "description", "fabricNotes", "imageKey", "colorsCsv", "sizesCsv", "stock", "featured", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved product reference owned by a shopper.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping bag line item owned by a shopper.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "selectedColor": { "type": "string" },
+        "selectedSize": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productName", "imageKey", "unitPrice", "selectedColor", "selectedSize", "quantity", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with shipping details and WhatsApp message.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "city": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "primaryImageKey": { "type": "string" },
+        "primaryCategory": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["PLACED", "PACKED", "SHIPPED", "DELIVERED"] },
+        "trackingNumber": { "type": "string" },
+        "whatsAppMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderNumber", "customerName", "customerPhone", "shippingAddress", "city", "paymentMethod", "itemsSummary", "primaryImageKey", "primaryCategory", "itemCount", "subtotal", "discountAmount", "shippingFee", "totalAmount", "status", "trackingNumber", "whatsAppMessage", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support inquiry submitted from Support tab.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "orderReference": { "type": "string" },
+        "customerName": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["Open", "Resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "customerName", "message", "status", "createdAt", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Per-user order or shipping alert.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["ORDER", "SHIPPING", "SALE"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "read", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Store-wide sale or collection drop announcement authored by owner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["SALE", "DROP"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "type", "createdAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Public Aurevo contact settings including owner WhatsApp number.",
+      "type": "object",
+      "properties": {
+        "ownerWhatsApp": { "type": "string" },
+        "supportEmail": { "type": "string" },
+        "supportPhone": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerWhatsApp", "supportEmail", "supportPhone", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Delegated store owner or manager authorized by an owner via verified Google email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Lowercase Google email address (matches doc ID)" },
+        "role": { "type": "string", "enum": ["OWNER", "MANAGER"] },
+        "displayName": { "type": "string", "description": "Display name or label for the team member" },
+        "addedByEmail": { "type": "string", "description": "Owner email that granted this role" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "displayName", "addedByEmail", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Store catalog readable by signed-in shoppers, writable only by owner/admin."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "WishlistItem" },
+      "description": "Private wishlist entries per user."
+    },
+    "/users/{userId}/cart/{itemId}": {
+      "schema": { "$ref": "CartItem" },
+      "description": "Private shopping bag items per user."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "UserNotification" },
+      "description": "Private order and shipping notifications per user."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Orders readable by owner of order or store admin; status updates restricted to admin."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "SupportTicket" },
+      "description": "Support tickets readable by creator or store admin; resolution restricted to admin."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "Announcement" },
+      "description": "Store-wide sale alerts readable by signed-in users, created by admin."
+    },
+    "/store_config/{docId}": {
+      "schema": { "$ref": "StoreConfig" },
+      "description": "Public owner WhatsApp and support contacts readable by signed-in users, writable by owners."
+    },
+    "/staff/{staffEmail}": {
+      "schema": { "$ref": "StaffMember" },
+      "description": "Owner-managed directory of delegated Owners and Managers (keyed by lowercase email)."
+    }
+  }
+}

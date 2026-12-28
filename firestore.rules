@@ -1,0 +1,351 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasVerifiedEmail() {
+      return isSignedIn() &&
+             'email' in request.auth.token &&
+             'email_verified' in request.auth.token &&
+             request.auth.token.email_verified == true;
+    }
+
+    function isPrimaryOwner() {
+      return hasVerifiedEmail() &&
+             request.auth.token.email.lower() == 'mubeenmemon2008@gmail.com';
+    }
+
+    function hasStaffRole(allowedRoles) {
+      return hasVerifiedEmail() &&
+             exists(/databases/$(database)/documents/staff/$(request.auth.token.email.lower())) &&
+             get(/databases/$(database)/documents/staff/$(request.auth.token.email.lower())).data.role in allowedRoles;
+    }
+
+    function isOwnerRole() {
+      return isPrimaryOwner() ||
+             (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))) ||
+             hasStaffRole(['OWNER']);
+    }
+
+    function isStaff() {
+      return isOwnerRole() || hasStaffRole(['MANAGER', 'OWNER']);
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmailDocId(id) {
+      return id is string &&
+             id.size() >= 5 &&
+             id.size() <= 160 &&
+             id == id.lower() &&
+             id.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidStaffMember(data, staffEmail) {
+      return data.email == staffEmail &&
+             data.role in ['OWNER', 'MANAGER'] &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+             data.addedByEmail is string && data.addedByEmail.size() >= 5 && data.addedByEmail.size() <= 160 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidProduct(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+             data.sku is string && data.sku.size() >= 1 && data.sku.size() <= 40 &&
+             data.category in ['Outerwear', 'Knitwear', 'Tailoring', 'Essentials'] &&
+             data.price is number && data.price > 0 && data.price <= 100000 &&
+             (!('salePrice' in data) || (data.salePrice is number && data.salePrice > 0 && data.salePrice < data.price)) &&
+             data.description is string && data.description.size() <= 1200 &&
+             data.fabricNotes is string && data.fabricNotes.size() <= 400 &&
+             data.imageKey is string && data.imageKey.size() >= 1 && data.imageKey.size() <= 1000 &&
+             data.colorsCsv is string && data.colorsCsv.size() <= 200 &&
+             data.sizesCsv is string && data.sizesCsv.size() <= 100 &&
+             data.stock is int && data.stock >= 0 && data.stock <= 100000 &&
+             data.featured is bool;
+    }
+
+    function isValidWishlistItem(data, userId, productId) {
+      return data.userId == userId &&
+             data.productId == productId &&
+             data.productId is string && data.productId.size() <= 128 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidCartItem(data, userId) {
+      return data.userId == userId &&
+             data.productId is string && data.productId.size() >= 1 && data.productId.size() <= 128 &&
+             data.productName is string && data.productName.size() >= 1 && data.productName.size() <= 140 &&
+             data.imageKey is string && data.imageKey.size() >= 1 && data.imageKey.size() <= 1000 &&
+             data.unitPrice is number && data.unitPrice > 0 && data.unitPrice <= 100000 &&
+             data.selectedColor is string && data.selectedColor.size() >= 1 && data.selectedColor.size() <= 40 &&
+             data.selectedSize is string && data.selectedSize.size() >= 1 && data.selectedSize.size() <= 20 &&
+             data.quantity is int && data.quantity >= 1 && data.quantity <= 99;
+    }
+
+    function isValidOrder(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 32 &&
+             data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+             data.customerPhone is string && data.customerPhone.size() >= 5 && data.customerPhone.size() <= 40 &&
+             (!('customerEmail' in data) || (data.customerEmail is string && data.customerEmail.size() <= 160)) &&
+             data.shippingAddress is string && data.shippingAddress.size() >= 3 && data.shippingAddress.size() <= 300 &&
+             data.city is string && data.city.size() >= 2 && data.city.size() <= 120 &&
+             data.paymentMethod is string && data.paymentMethod.size() >= 2 && data.paymentMethod.size() <= 80 &&
+             data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 1500 &&
+             data.primaryImageKey is string && data.primaryImageKey.size() >= 1 && data.primaryImageKey.size() <= 1000 &&
+             data.primaryCategory is string && data.primaryCategory.size() >= 1 && data.primaryCategory.size() <= 60 &&
+             data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 500 &&
+             data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 500000 &&
+             data.discountAmount is number && data.discountAmount >= 0 && data.discountAmount <= 500000 &&
+             data.shippingFee is number && data.shippingFee >= 0 && data.shippingFee <= 10000 &&
+             data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 510000 &&
+             data.status in ['PLACED', 'PACKED', 'SHIPPED', 'DELIVERED'] &&
+             data.trackingNumber is string && data.trackingNumber.size() >= 4 && data.trackingNumber.size() <= 60 &&
+             data.whatsAppMessage is string && data.whatsAppMessage.size() >= 1 && data.whatsAppMessage.size() <= 4000;
+    }
+
+    function isValidSupportTicket(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+             (!('orderReference' in data) || (data.orderReference is string && data.orderReference.size() <= 60)) &&
+             data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+             data.message is string && data.message.size() >= 2 && data.message.size() <= 2000 &&
+             data.status in ['Open', 'Resolved'];
+    }
+
+    function isValidUserNotification(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+             data.body is string && data.body.size() >= 1 && data.body.size() <= 600 &&
+             data.type in ['ORDER', 'SHIPPING', 'SALE'] &&
+             data.read is bool &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidAnnouncement(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+             data.body is string && data.body.size() >= 1 && data.body.size() <= 600 &&
+             data.type in ['SALE', 'DROP'] &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidStoreConfig(data) {
+      return data.ownerWhatsApp is string && data.ownerWhatsApp.size() >= 6 && data.ownerWhatsApp.size() <= 30 &&
+             data.supportEmail is string && data.supportEmail.size() >= 5 && data.supportEmail.size() <= 160 &&
+             data.supportPhone is string && data.supportPhone.size() >= 6 && data.supportPhone.size() <= 40 &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // Admins lookup (read-only self check; provisioned only server-side)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    // Staff directory (delegated Owners & Managers managed exclusively by Owners)
+    match /staff/{staffEmail} {
+      allow get: if isSignedIn() && (
+        ('email' in request.auth.token && request.auth.token.email.lower() == staffEmail) ||
+        isOwnerRole()
+      );
+      allow list: if isOwnerRole();
+
+      allow create: if isOwnerRole() &&
+                       isValidEmailDocId(staffEmail) &&
+                       staffEmail != 'mubeenmemon2008@gmail.com' &&
+                       incoming().keys().hasAll(['email', 'role', 'displayName', 'addedByEmail', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['email', 'role', 'displayName', 'addedByEmail', 'createdAt', 'updatedAt']) &&
+                       isValidStaffMember(incoming(), staffEmail);
+
+      allow update: if isOwnerRole() &&
+                       isValidEmailDocId(staffEmail) &&
+                       staffEmail != 'mubeenmemon2008@gmail.com' &&
+                       isValidStaffMember(incoming(), staffEmail) &&
+                       incoming().email == existing().email &&
+                       incoming().addedByEmail == existing().addedByEmail &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['role', 'displayName', 'updatedAt']);
+
+      allow delete: if isOwnerRole() &&
+                       isValidEmailDocId(staffEmail) &&
+                       staffEmail != 'mubeenmemon2008@gmail.com';
+    }
+
+    // Store Catalog (public to signed-in shoppers; Owners & Managers manage articles)
+    match /products/{productId} {
+      allow get: if isSignedIn() && isValidId(productId);
+      allow list: if isSignedIn();
+
+      allow create: if isStaff() &&
+                       isValidId(productId) &&
+                       incoming().keys().hasAll(['name', 'sku', 'category', 'price', 'description', 'fabricNotes', 'imageKey', 'colorsCsv', 'sizesCsv', 'stock', 'featured', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['name', 'sku', 'category', 'price', 'salePrice', 'description', 'fabricNotes', 'imageKey', 'colorsCsv', 'sizesCsv', 'stock', 'featured', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidProduct(incoming());
+
+      allow update: if isStaff() &&
+                       isValidId(productId) &&
+                       isValidProduct(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'sku', 'category', 'price', 'salePrice', 'description', 'fabricNotes', 'imageKey', 'colorsCsv', 'sizesCsv', 'stock', 'featured', 'updatedAt']);
+
+      allow delete: if isStaff() && isValidId(productId);
+    }
+
+    // Per-user private subcollections
+    match /users/{userId}/wishlist/{productId} {
+      allow get: if isOwner(userId) && isValidId(productId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(productId) &&
+                       incoming().keys().hasAll(['userId', 'productId', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'productId', 'createdAt']) &&
+                       isValidWishlistItem(incoming(), userId, productId);
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(productId);
+    }
+
+    match /users/{userId}/cart/{itemId} {
+      allow get: if isOwner(userId) && isValidId(itemId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(itemId) &&
+                       incoming().keys().hasAll(['userId', 'productId', 'productName', 'imageKey', 'unitPrice', 'selectedColor', 'selectedSize', 'quantity', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'productId', 'productName', 'imageKey', 'unitPrice', 'selectedColor', 'selectedSize', 'quantity', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidCartItem(incoming(), userId);
+      allow update: if isOwner(userId) &&
+                       isValidId(itemId) &&
+                       isValidCartItem(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().productId == existing().productId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['quantity', 'unitPrice', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(itemId);
+    }
+
+    match /users/{userId}/notifications/{notificationId} {
+      allow get: if (isOwner(userId) || isStaff()) && isValidId(notificationId);
+      allow list: if isOwner(userId);
+      allow create: if (isOwner(userId) || isStaff()) &&
+                       isValidId(notificationId) &&
+                       incoming().keys().hasAll(['userId', 'title', 'body', 'type', 'read', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'title', 'body', 'type', 'read', 'createdAt']) &&
+                       isValidUserNotification(incoming(), userId);
+      allow update: if isOwner(userId) &&
+                       isValidId(notificationId) &&
+                       isValidUserNotification(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+      allow delete: if isOwner(userId) && isValidId(notificationId);
+    }
+
+    // Orders (strict ownership isolation; Owners & Managers manage fulfillment)
+    match /orders/{orderId} {
+      allow get: if isSignedIn() && isValidId(orderId) && (existing().userId == request.auth.uid || isStaff());
+      allow list: if isStaff() || (isSignedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'PLACED' &&
+                       incoming().keys().hasAll(['userId', 'orderNumber', 'customerName', 'customerPhone', 'shippingAddress', 'city', 'paymentMethod', 'itemsSummary', 'primaryImageKey', 'primaryCategory', 'itemCount', 'subtotal', 'discountAmount', 'shippingFee', 'totalAmount', 'status', 'trackingNumber', 'whatsAppMessage', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'orderNumber', 'customerName', 'customerPhone', 'customerEmail', 'shippingAddress', 'city', 'paymentMethod', 'itemsSummary', 'primaryImageKey', 'primaryCategory', 'itemCount', 'subtotal', 'discountAmount', 'shippingFee', 'totalAmount', 'status', 'trackingNumber', 'whatsAppMessage', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidOrder(incoming());
+
+      allow update: if isStaff() &&
+                       isValidId(orderId) &&
+                       isValidOrder(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+      allow delete: if false;
+    }
+
+    // Customer Support Tickets
+    match /support_tickets/{ticketId} {
+      allow get: if isSignedIn() && isValidId(ticketId) && (existing().userId == request.auth.uid || isStaff());
+      allow list: if isStaff() || (isSignedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(ticketId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'Open' &&
+                       incoming().keys().hasAll(['userId', 'category', 'customerName', 'message', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'category', 'orderReference', 'customerName', 'message', 'status', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidSupportTicket(incoming());
+
+      allow update: if isStaff() &&
+                       isValidId(ticketId) &&
+                       isValidSupportTicket(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+      allow delete: if isStaff() && isValidId(ticketId);
+    }
+
+    // Store-wide announcements (Sales & Drops — Owners only)
+    match /announcements/{announcementId} {
+      allow get: if isSignedIn() && isValidId(announcementId);
+      allow list: if isSignedIn();
+      allow create: if isOwnerRole() &&
+                       isValidId(announcementId) &&
+                       incoming().keys().hasAll(['title', 'body', 'type', 'createdAt']) &&
+                       incoming().keys().hasOnly(['title', 'body', 'type', 'createdAt']) &&
+                       isValidAnnouncement(incoming());
+      allow update: if false;
+      allow delete: if isOwnerRole() && isValidId(announcementId);
+    }
+
+    // Store configuration (WhatsApp number & support contacts — Owners only)
+    match /store_config/{docId} {
+      allow get: if isSignedIn() && docId == 'public';
+      allow list: if false;
+      allow create, update: if isOwnerRole() &&
+                               docId == 'public' &&
+                               incoming().keys().hasAll(['ownerWhatsApp', 'supportEmail', 'supportPhone', 'updatedAt']) &&
+                               incoming().keys().hasOnly(['ownerWhatsApp', 'supportEmail', 'supportPhone', 'updatedAt']) &&
+                               isValidStoreConfig(incoming());
+      allow delete: if false;
+    }
+  }
+}

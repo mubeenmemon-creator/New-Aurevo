@@ -1,0 +1,6 @@
+{
+  "name": "Aurevo",
+  "description": "Modern minimalist clothing store with collections, 3D lookbook views, video banners, secure purchases, order tracking, WhatsApp order notifications, customer support, and an owner dashboard with analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
